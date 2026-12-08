@@ -14,11 +14,16 @@ replay protection. This crate adds a shared `Money`, `Payment`, `Refund` and err
 
 ```toml
 [dependencies]
-laravel-payments = { version = "0.1", features = ["paystack", "flutterwave"] }
+laravel-payments = "0.1"
 ```
 
-Enable at least one gateway. A build with neither is a compile error, because it couldn't do
-anything.
+Both gateways are on by default. To build only one, turn the defaults off and name it:
+
+```toml
+laravel-payments = { version = "0.1", default-features = false, features = ["paystack"] }
+```
+
+A build with neither gateway is a compile error, because it couldn't do anything.
 
 Register each gateway's provider and this crate's, in `src/app.rs`:
 

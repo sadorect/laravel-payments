@@ -12,7 +12,8 @@ categories = ["web-programming", "api-bindings"]
 include = ["src/**", "Cargo.toml", "SECURITY.md", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [features]
-default = []
+## Both gateways. Turn defaults off to build only one.
+default = ["paystack", "flutterwave"]
 ## The Paystack gateway, through laravel-paystack.
 paystack = ["dep:laravel-paystack"]
 ## The Flutterwave gateway, through laravel-flutterwave.
