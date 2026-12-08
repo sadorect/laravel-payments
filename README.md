@@ -151,3 +151,15 @@ MWK, UGX, RWF, XAF, XOF).
 ## License
 
 MIT
+
+## Demo
+
+`demo/` is a small app that pays, verifies and refunds on both gateways with your test keys:
+
+```shell
+cd demo && cp .env.example .env   # fill in both gateways' test keys
+cargo run -- key:generate && cargo run -- migrate && cargo run
+```
+
+Expose it on a public https address, set `APP_URL` and `PAYMENTS_CALLBACK_URL` to it, and point
+each dashboard's webhook at `/api/paystack/webhook` or `/api/flutterwave/webhook`.

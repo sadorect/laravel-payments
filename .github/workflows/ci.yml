@@ -32,6 +32,8 @@ jobs:
       - run: cargo test --features paystack
       - run: cargo test --features flutterwave
       - run: cargo test --all-features
+      - run: cargo fmt --check --manifest-path demo/Cargo.toml
+      - run: cargo clippy --manifest-path demo/Cargo.toml -- -D warnings
 
   audit:
     runs-on: ubuntu-latest
